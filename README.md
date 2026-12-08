@@ -1,13 +1,13 @@
-# Astro Blog with ScaleKit Integration
+# Astro Blog with Scalekit Integration
 
-This is a sample Astro blog site starter from the [Astro Tutorial](https://docs.astro.build/en/tutorial/0-introduction/). It demonstrates how ScaleKit (https://docs.scalekit.com/authenticate/fsa/quickstart/) can be easily integrated for authentication.
+This is a sample Astro blog site starter from the [Astro Tutorial](https://docs.astro.build/en/tutorial/0-introduction/). It demonstrates how Scalekit (https://docs.scalekit.com/authenticate/fsa/quickstart/) can be easily integrated for authentication.
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 
 ## Features
 
 - Complete blog implementation following the Astro "Build a Blog" tutorial
-- ScaleKit authentication integration with:
+- Scalekit authentication integration with:
   - Login/logout functionality
   - Protected API routes
   - User session management
@@ -20,24 +20,24 @@ Scalekit provides auth and actions on behalf of users, with 600+ connectors and 
 pnpm install
 ```
 
-2. Configure your ScaleKit credentials in environment variables (see `.env.example`)
+2. Configure your Scalekit credentials in environment variables (see `.env.example`)
 
 3. Start the development server:
 ```bash
 pnpm dev
 ```
 
-## ScaleKit Integration
+## Scalekit Integration
 
 This project demonstrates how to:
-- Configure ScaleKit with Astro's server-side rendering
+- Configure Scalekit with Astro's server-side rendering
 - Set up authentication middleware
 - Create protected API endpoints
 - Display user information in the UI
 - Handle login/logout flows
 
-For more details on integrating ScaleKit, visit the [ScaleKit Quickstart Guide](https://docs.scalekit.com/authenticate/fsa/quickstart/).
+For more details on integrating Scalekit, visit the [Scalekit Quickstart Guide](https://docs.scalekit.com/authenticate/fsa/quickstart/).
 
 ## Tutorial Progress
 
-This branch contains the state of the project after completing the basic tutorial, [Unit 6.3](https://docs.astro.build/en/tutorial/6-islands/3/), with additional ScaleKit authentication features added.
+This branch contains the state of the project after completing the basic tutorial, [Unit 6.3](https://docs.astro.build/en/tutorial/6-islands/3/), with additional Scalekit authentication features added.
