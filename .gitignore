@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Scalekit setup skill (installed by the README's agent prompt)
+.agents/
+skills-lock.json
