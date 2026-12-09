@@ -1,43 +1,68 @@
-# Astro Blog with Scalekit Integration
+# Astro Scalekit auth example: blog → Scalekit SSO
 
-This is a sample Astro blog site starter from the [Astro Tutorial](https://docs.astro.build/en/tutorial/0-introduction/). It demonstrates how Scalekit (https://docs.scalekit.com/authenticate/fsa/quickstart/) can be easily integrated for authentication.
+An Astro blog that signs a reader in with Scalekit SSO and shows their name and email on the home page. Scalekit handles login, so the code never stores a token.
 
-Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
+**Apps:** this blog · **Scalekit:** SSO, sessions
 
-## Features
+## Run it with your agent
 
-- Complete blog implementation following the Astro "Build a Blog" tutorial
-- Scalekit authentication integration with:
-  - Login/logout functionality
-  - Protected API routes
-  - User session management
-  - Server-side rendering with Astro's Node adapter
-
-## Setup
-
-1. Install dependencies:
 ```bash
-pnpm install
+git clone https://github.com/scalekit-developers/astro-scalekit-auth-example.git
+cd astro-scalekit-auth-example
 ```
 
-2. Configure your Scalekit credentials in environment variables (see `.env.example`)
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
 
-3. Start the development server:
-```bash
-pnpm dev
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
 ```
 
-## Scalekit Integration
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-This project demonstrates how to:
-- Configure Scalekit with Astro's server-side rendering
-- Set up authentication middleware
-- Create protected API endpoints
-- Display user information in the UI
-- Handle login/logout flows
+**Expected result:** open http://localhost:4321/api/auth/login and the browser goes to your environment's `/oauth/authorize`. Sign in with any `@example.com` address, complete Scalekit's SSO simulator, and the home page shows your name and email.
 
-For more details on integrating Scalekit, visit the [Scalekit Quickstart Guide](https://docs.scalekit.com/authenticate/fsa/quickstart/).
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
 
-## Tutorial Progress
+## Prerequisites
 
-This branch contains the state of the project after completing the basic tutorial, [Unit 6.3](https://docs.astro.build/en/tutorial/6-islands/3/), with additional Scalekit authentication features added.
+- Node.js 20+ and npm (npm comes with Node)
+- A [Scalekit](https://scalekit.com) account
+
+## Run it yourself
+
+1. In the Scalekit dashboard, open **Developers → Settings → API Credentials** and copy the environment URL, client ID and client secret. Under **Authentication → Redirect URLs**, add `http://localhost:4321/api/auth/callback`.
+2. `cp .env.example .env` and paste the three Scalekit values. `SCALEKIT_REDIRECT_URI` is already set. Each variable has a one-line comment.
+3. Install and run:
+
+   ```bash
+   npm ci
+   npm run dev
+   ```
+
+4. Open http://localhost:4321 and use the login link, or open http://localhost:4321/api/auth/login directly.
+
+## How it works
+
+| Step | What happens | Scalekit call |
+|---|---|---|
+| 1 | `GET /api/auth/login` redirects to the authorize URL with `openid profile email offline_access` | `getAuthorizationUrl` |
+| 2 | Scalekit redirects to `GET /api/auth/callback` with a code. The app stores tokens in cookies | `authenticateWithCode` |
+| 3 | Later requests read the access token, and refresh it when it has expired | `validateToken`, `refreshAccessToken` |
+
+The site started from the [Astro blog tutorial](https://docs.astro.build/en/tutorial/0-introduction/), through [Unit 6.3](https://docs.astro.build/en/tutorial/6-islands/3/), with Scalekit login added. Install with npm. `package-lock.json` is the lockfile.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `redirect_uri` mismatch | Dashboard URL and `SCALEKIT_REDIRECT_URI` must both be `http://localhost:4321/api/auth/callback` |
+| Login link does nothing after an `.env` edit | Stop the dev server and run `npm run dev` again |
+| `npm ci` fails | Run it from the repo root, where `package-lock.json` is |
+
+## Files
+
+`src/lib/scalekit.ts` (client and redirect URI) · `src/pages/api/auth/login.ts` · `src/pages/api/auth/callback.ts` · `src/pages/api/auth/logout.ts` · `src/middleware.ts` (session)
+
+SDK: `@scalekit-sdk/node` 2.24+
