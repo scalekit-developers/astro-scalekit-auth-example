@@ -1,4 +1,4 @@
-# AGENTS.md: Astro Scalekit auth example (.)
+# AGENTS.md: Astro Scalekit auth example (astro-scalekit-auth-example)
 
 Astro app (Node adapter) that signs users in with Scalekit SSO: the blog's login link redirects to Scalekit, and the home page shows the signed-in name and email. Entry point: `src/pages/api/auth/login.ts`.
 
